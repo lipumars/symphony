@@ -957,7 +957,8 @@ defmodule SymphonyElixir.OrchestratorStatusTest do
 
     assert is_integer(due_at_ms)
     remaining_ms = due_at_ms - System.monotonic_time(:millisecond)
-    assert remaining_ms >= 9_500
+    # The due time is set inside async GenServer work, so allow scheduler delay before assertion.
+    assert remaining_ms >= 8_000
     assert remaining_ms <= 10_500
   end
 

@@ -14,3 +14,6 @@ config :symphony_elixir, SymphonyElixirWeb.Endpoint,
   secret_key_base: String.duplicate("s", 64),
   check_origin: false,
   server: false
+
+config :symphony_elixir,
+  image_generator_client: SymphonyElixir.ImageGeneration.OpenAIClient

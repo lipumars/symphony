@@ -156,9 +156,16 @@ codex:
 The observability UI now runs on a minimal Phoenix stack:
 
 - LiveView for the dashboard at `/`
+- LiveView for the social-satire image generator at `/image-generator`
 - JSON API for operational debugging under `/api/v1/*`
 - Bandit as the HTTP server
 - Phoenix dependency static assets for the LiveView client bootstrap
+
+The image generator builds the same prompt package shape as the `social-satire-illustration` Codex
+skill: Chinese design summary, English final image prompt, fixed negative prompt, and an image
+generation request. Real generation uses the OpenAI Images API and requires `OPENAI_API_KEY`.
+Set `OPENAI_IMAGE_MODEL` or `OPENAI_IMAGE_QUALITY` to override the defaults. For local UI checks
+without an API key, set `SYMPHONY_IMAGE_GENERATOR=fake` before starting the Phoenix service.
 
 ## Project Layout
 
